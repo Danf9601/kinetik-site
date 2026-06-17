@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kinetik Studio — Automation Studio & Digital Product Foundry</title>
+<meta name="description" content="We build the intelligent systems and digital interfaces that scale your business. Custom AI agents, workflow automation, and high-performance product engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --base:#09090b;--surface:#0a0a0f;--raised:#14141b;
+    --g50:#f4f4f8;--g100:#e2e2ea;--g200:#b6b6c5;--g300:#8b8b9e;--g400:#5a5a6b;--g700:#1c1c25;
+    --cyan:#22d3ee;--cyan-h:#67e8f9;--cyan-d:#0891b2;--cyan-900:#083344;
+    --emerald:#34d399;
+    --glass:rgba(255,255,255,.04);--glass-65:rgba(10,10,15,.65);--stroke:rgba(255,255,255,.10);--stroke-soft:rgba(255,255,255,.06);
+    --fd:'Space Grotesk','Inter',sans-serif;--fb:'Inter',system-ui,sans-serif;--fm:'JetBrains Mono',monospace;
+    --ease:cubic-bezier(.2,.8,.2,1);--max:1200px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--fb);background:var(--base);color:var(--g50);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,h4{font-family:var(--fd);letter-spacing:-.02em;line-height:1.08}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+  .mono{font-family:var(--fm)}
+  .kicker{font-family:var(--fm);font-size:14px;color:var(--cyan);letter-spacing:.02em}
+  .sec{padding:90px 0;border-top:1px solid var(--stroke-soft);position:relative}
+  .sec h2{font-size:32px;font-weight:500;margin:14px 0 12px}
+  .sec .lead{color:var(--g300);font-size:16px;max-width:640px}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;height:64px;display:flex;align-items:center;transition:background .3s var(--ease),border-color .3s var(--ease),backdrop-filter .3s}
+  nav.scrolled{background:var(--glass-65);backdrop-filter:blur(20px);border-bottom:1px solid var(--stroke)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;width:100%}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-weight:500;font-size:20px}
+  .mark{width:26px;height:26px;border-radius:8px;flex:none}
+  .nav-links{display:flex;gap:4px}
+  .nav-links a{font-size:14px;color:var(--g300);padding:8px 12px;border-radius:8px;transition:color .2s,background .2s}
+  .nav-links a:hover{color:var(--g50);background:var(--glass)}
+  .btn{font-family:var(--fb);font-weight:500;font-size:14px;border:0;border-radius:10px;padding:11px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform .2s var(--ease),box-shadow .25s,background .2s}
+  .btn-primary{background:var(--cyan);color:#050507}
+  .btn-primary:hover{background:var(--cyan-h);box-shadow:0 0 28px rgba(34,211,238,.45);transform:translateY(-1px)}
+  .btn-secondary{background:var(--glass);border:1px solid var(--stroke);color:var(--g100)}
+  .btn-secondary:hover{border-color:var(--cyan);color:#fff;transform:translateY(-1px)}
+
+  /* HERO */
+  .hero{position:relative;text-align:center;padding:170px 0 110px;overflow:hidden}
+  .hero .blob{position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:900px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(34,211,238,.22),rgba(34,211,238,.05) 55%,transparent 75%);filter:blur(8px);animation:floaty 9s ease-in-out infinite;pointer-events:none}
+  .hero .grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--stroke-soft) 1px,transparent 1px),linear-gradient(90deg,var(--stroke-soft) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 70% 55% at 50% 30%,#000 30%,transparent 75%);opacity:.5;pointer-events:none}
+  @keyframes floaty{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(22px)}}
+  .hero .wrap{position:relative;z-index:1}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--fm);font-size:14px;color:var(--g300);background:var(--glass-65);border:1px solid var(--stroke);padding:7px 16px;border-radius:999px;margin-bottom:28px}
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--emerald);box-shadow:0 0 10px var(--emerald);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .hero h1{font-size:64px;font-weight:700;max-width:880px;margin:0 auto 22px;letter-spacing:-.03em}
+  .hero h1 .c{color:var(--cyan)}
+  .hero p{color:var(--g300);font-size:18px;max-width:600px;margin:0 auto 32px}
+  .hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  /* SERVICES */
+  .svc-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:20px;margin-top:48px}
+  .card{background:var(--glass-65);border:1px solid var(--stroke);border-radius:12px;padding:28px;transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+  .card:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.5);box-shadow:0 18px 40px -12px rgba(0,0,0,.6),0 0 0 1px rgba(34,211,238,.15)}
+  .pill-label{font-family:var(--fm);font-size:12px;color:var(--g400);letter-spacing:.06em}
+  .card h3{font-size:20px;font-weight:500;margin:10px 0 8px}
+  .card .desc{color:var(--g300);font-size:14px;margin-bottom:20px}
+  .integ{display:flex;align-items:center;gap:12px;margin:18px 0 22px;padding:14px 16px;background:var(--surface);border:1px solid var(--stroke-soft);border-radius:10px}
+  .integ .node{font-size:14px;color:var(--g50);font-family:var(--fm)}
+  .integ .line{flex:1;height:1px;background:linear-gradient(90deg,var(--cyan),transparent);position:relative;overflow:hidden}
+  .integ .line::after{content:"";position:absolute;top:0;left:-30%;width:30%;height:100%;background:linear-gradient(90deg,transparent,var(--cyan-h),transparent);animation:slide 2.6s linear infinite}
+  @keyframes slide{to{left:130%}}
+  .feat{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--stroke-soft)}
+  .feat .ico{flex:none;width:22px;height:22px;border-radius:6px;background:var(--cyan-900);color:var(--cyan);display:grid;place-items:center;font-size:12px;margin-top:1px}
+  .feat .ft{font-size:14px;font-weight:500;color:var(--g50)}
+  .feat .fd{font-size:13px;color:var(--g300);margin-top:2px}
+  .feat-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 24px;margin-top:4px}
+  .feat-cols .feat{border-top:1px solid var(--stroke-soft)}
+  .card-c{grid-column:1/-1;margin-top:20px}
+
+  /* ROADMAP */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+  .step{background:var(--glass-65);border:1px solid var(--stroke);border-radius:12px;padding:26px;position:relative;transition:transform .3s var(--ease),border-color .3s}
+  .step:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.5)}
+  .step .sl{font-family:var(--fm);font-size:14px;color:var(--cyan);margin-bottom:14px}
+  .step h3{font-size:20px;font-weight:500;margin-bottom:10px}
+  .step p{font-size:14px;color:var(--g300)}
+
+  /* STACK */
+  .stack-group{margin-top:34px}
+  .stack-group .gl{font-family:var(--fm);font-size:12px;color:var(--g400);letter-spacing:.08em;margin-bottom:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{font-family:var(--fm);font-size:14px;color:var(--g200);background:var(--glass);border:1px solid var(--stroke);border-radius:999px;padding:9px 16px;transition:all .2s var(--ease);cursor:default}
+  .chip:hover{color:#fff;border-color:var(--cyan);background:rgba(34,211,238,.08);transform:translateY(-2px)}
+  .chip .p{color:var(--cyan);margin-right:6px}
+
+  /* RESULTS */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+  .stat{background:var(--glass-65);border:1px solid var(--stroke);border-radius:12px;padding:30px;transition:transform .3s var(--ease),border-color .3s}
+  .stat:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.5)}
+  .stat .num{font-family:var(--fd);font-size:48px;font-weight:700;line-height:1;letter-spacing:-.02em}
+  .stat .sl{color:var(--g300);font-size:16px;margin:10px 0 16px}
+  .stat .tag{font-family:var(--fm);font-size:14px;color:var(--emerald)}
+
+  /* CONTACT */
+  .portal{position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--stroke);background:radial-gradient(120% 140% at 50% 120%,rgba(34,211,238,.30),rgba(8,51,68,.25) 40%,var(--surface) 80%);padding:80px 40px;text-align:center;margin-top:8px}
+  .portal::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(closest-side,rgba(34,211,238,.25),transparent 70%);left:var(--mx,50%);top:var(--my,80%);transform:translate(-50%,-50%);transition:left .25s ease,top .25s ease;pointer-events:none}
+  .portal>*{position:relative;z-index:1}
+  .portal h2{font-size:32px;font-weight:500;max-width:640px;margin:0 auto 14px}
+  .portal p{color:var(--g300);font-size:18px;max-width:560px;margin:0 auto 28px}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--stroke-soft);padding:36px 0}
+  footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer .fl{display:flex;gap:18px;flex-wrap:wrap}
+  footer .fl a{font-size:14px;color:var(--g300);transition:color .2s}
+  footer .fl a:hover{color:var(--cyan)}
+  footer .cr{font-family:var(--fm);font-size:12px;color:var(--g400)}
+
+  @media(max-width:900px){
+    .svc-grid,.steps,.stats,.feat-cols{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .hero h1{font-size:40px}
+    .hero{padding:140px 0 80px}
+    .sec h2,.portal h2{font-size:26px}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- logo mark (gradient) -->
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="kg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#67e8f9"/><stop offset="1" stop-color="#0891b2"/>
+  </linearGradient></defs></svg>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect width="48" height="48" rx="13" fill="url(#kg)"/>
+        <rect x="13" y="11.5" width="5.5" height="25" rx="2.75" fill="#06121a"/>
+        <path d="M19 24 L33.5 12.5" stroke="#06121a" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M19 24 L33.5 35.5" stroke="#06121a" stroke-width="5.5" stroke-linecap="round"/>
+      </svg>
+      Kinetik
+    </a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#stack">Our Stack</a>
+      <a href="#results">Results</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="btn btn-primary">Book a consult</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="grid-bg"></div>
+  <div class="blob"></div>
+  <div class="wrap">
+    <div class="badge reveal"><span class="dot"></span><span class="mono">[ system.status // fully_autonomous ]</span></div>
+    <h1 class="reveal">We build the <span class="c">intelligent systems</span> and <span class="c">digital interfaces</span> that scale your business.</h1>
+    <p class="reveal">From custom AI agents and workflow automation to high-performance design and software development. We deploy production-ready technology that cuts operational costs and drives autonomous growth.</p>
+    <div class="hero-cta reveal">
+      <a href="#contact" class="btn btn-primary">Book an audit</a>
+      <a href="#stack" class="btn btn-secondary">Explore Stack</a>
+    </div>
+  </div>
+</header>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="kicker reveal">// Services</div>
+    <h2 class="reveal">An end-to-end automation studio &amp; digital product foundry</h2>
+    <p class="lead reveal">Three core pillars that take your operations from manual overhead to autonomous, production-ready systems.</p>
+    <div class="svc-grid">
+      <!-- Pillar A -->
+      <div class="card reveal">
+        <div class="pill-label">PILLAR A — WORKFLOW &amp; AUTOMATION</div>
+        <h3>Workflow Architecture &amp; Hyper-Automation</h3>
+        <div class="desc">We engineer frictionless operational pipelines that replace manual, repetitive overhead with autonomous code and AI loops.</div>
+        <div class="integ">
+          <span class="node">Stripe</span><span class="line"></span>
+          <span class="node">Make</span><span class="line"></span>
+          <span class="node">Slack</span>
+        </div>
+        <div class="feat"><div class="ico">✓</div><div><div class="ft">CRM &amp; Sales Pipeline Synced</div><div class="fd">Automated lead scoring, routing, and instant enrichment across HubSpot, Salesforce, and Attio.</div></div></div>
+        <div class="feat"><div class="ico">✓</div><div><div class="ft">Back-Office &amp; Operations Data Loops</div><div class="fd">Multi-step ingestion engines that sync invoices, ERP spreadsheets, and legacy databases without human error.</div></div></div>
+        <div class="feat"><div class="ico">✓</div><div><div class="ft">Customer Support Routing</div><div class="fd">Smart triggers connecting conversational AI assistants to internal ticketing desks (Zendesk / Intercom) for instant resolution.</div></div></div>
+      </div>
+      <!-- Pillar B -->
+      <div class="card reveal">
+        <div class="pill-label">PILLAR B — AI AGENTS</div>
+        <h3>Specialized Context-Aware Agents</h3>
+        <div class="desc">On-brand digital workers equipped with custom data memory, tool access, and autonomous execution boundaries.</div>
+        <div class="feat"><div class="ico">✓</div><div><div class="ft">Conversational AI Layers</div><div class="fd">Multilingual, 24/7 client-facing agents operating across Web chat, WhatsApp Business API, and telephony.</div></div></div>
+        <div class="feat"><div class="ico">✓</div><div><div class="ft">Autonomous Knowledge Ingestion</div><div class="fd">Real-time processing of internal manuals, documentation silos, and vectors to keep data current.</div></div></div>
+      </div>
+      <!-- Pillar C -->
+      <div class="card card-c reveal">
+        <div class="pill-label">PILLAR C — WEB, APP DESIGN &amp; DEVELOPMENT</div>
+        <h3>Digital Product Design &amp; Production Engineering</h3>
+        <div class="desc">We design and develop high-converting websites, complex SaaS platforms, and mobile products using the world's most robust technical stacks.</div>
+        <div class="feat-cols">
+          <div class="feat"><div class="ico">✓</div><div><div class="ft">High-End UX/UI Frameworks</div><div class="fd">Complete design systems built natively in Figma using programmatic design tokens and accessible scales.</div></div></div>
+          <div class="feat"><div class="ico">✓</div><div><div class="ft">Full-Stack Production Dev</div><div class="fd">Ultra-fast, SEO-optimized builds with Next.js, React, Tailwind CSS, TypeScript, and headless architectures.</div></div></div>
+          <div class="feat"><div class="ico">✓</div><div><div class="ft">Cloud Apps &amp; API Infra</div><div class="fd">Scalable databases via Supabase / PostgreSQL, custom REST &amp; GraphQL generation, and serverless backends.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP / PROCESS -->
+<section class="sec" id="process">
+  <div class="wrap">
+    <div class="kicker reveal">// The Operational Roadmap</div>
+    <h2 class="reveal">From idea to live system in three strict phases</h2>
+    <div class="steps">
+      <div class="step reveal"><div class="sl">Step 01 // Diagnose</div><h3>Diagnose</h3><p>We run deep workflow telemetry audits, map architectural bottlenecks, and identify automation pathways yielding the highest immediate ROI.</p></div>
+      <div class="step reveal"><div class="sl">Step 02 // Build &amp; Integrate</div><h3>Build &amp; Integrate</h3><p>Our foundry maps out pixel-perfect Figma prototypes while engineers build native backend connections and deploy customized software modules.</p></div>
+      <div class="step reveal"><div class="sl">Step 03 // Operate &amp; Scale</div><h3>Operate &amp; Scale</h3><p>Production environments undergo continuous maintenance loops, optimization scripts, and scaling sequences as system traffic expands.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section class="sec" id="stack">
+  <div class="wrap">
+    <div class="kicker reveal">// Our Stack</div>
+    <h2 class="reveal">The dynamic tech stack ecosystem</h2>
+    <p class="lead reveal">The production arsenal behind every Kinetik deployment — battle-tested across foundry UI, AI logic, and data infrastructure.</p>
+    <div class="stack-group reveal">
+      <div class="gl">FOUNDRY UI</div>
+      <div class="chips">
+        <span class="chip"><span class="p">+</span>Figma</span><span class="chip"><span class="p">+</span>Next.js</span><span class="chip"><span class="p">+</span>Tailwind CSS</span><span class="chip"><span class="p">+</span>TypeScript</span><span class="chip"><span class="p">+</span>React</span>
+      </div>
+    </div>
+    <div class="stack-group reveal">
+      <div class="gl">AI LOGIC</div>
+      <div class="chips">
+        <span class="chip"><span class="p">+</span>Claude 3.5 Sonnet</span><span class="chip"><span class="p">+</span>OpenAI API</span><span class="chip"><span class="p">+</span>LangChain</span><span class="chip"><span class="p">+</span>Vercel AI SDK</span>
+      </div>
+    </div>
+    <div class="stack-group reveal">
+      <div class="gl">DATA &amp; WORKFLOWS</div>
+      <div class="chips">
+        <span class="chip"><span class="p">+</span>Make.com</span><span class="chip"><span class="p">+</span>Zapier Engine</span><span class="chip"><span class="p">+</span>Supabase</span><span class="chip"><span class="p">+</span>PostgreSQL</span><span class="chip"><span class="p">+</span>GraphQL</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="sec" id="results">
+  <div class="wrap">
+    <div class="kicker reveal">// Definitive Outcomes</div>
+    <h2 class="reveal">Performance telemetry that compounds</h2>
+    <div class="stats">
+      <div class="stat reveal"><div class="num" data-count="70" data-suffix="%">0%</div><div class="sl">Average Operational Cost Reduction.</div><div class="tag">cost ▼ optimized</div></div>
+      <div class="stat reveal"><div class="num">24/7/365</div><div class="sl">Autonomous Pipeline Execution.</div><div class="tag">uptime ▲ continuous</div></div>
+      <div class="stat reveal"><div class="num">3–6 wks</div><div class="sl">Strategic Kickoff to Production Live-Launch.</div><div class="tag">deploy ▲ shipping</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="portal reveal" id="portal">
+      <h2>Ready to scale your business operations natively?</h2>
+      <p>Deploy your autonomous agents or build your digital application. Let's design a high-ROI workflow system tailored exactly to your stack.</p>
+      <a href="mailto:hello@kinetik.studio" class="btn btn-primary">Schedule System Onboarding</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect width="48" height="48" rx="13" fill="url(#kg)"/>
+        <rect x="13" y="11.5" width="5.5" height="25" rx="2.75" fill="#06121a"/>
+        <path d="M19 24 L33.5 12.5" stroke="#06121a" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M19 24 L33.5 35.5" stroke="#06121a" stroke-width="5.5" stroke-linecap="round"/>
+      </svg>
+      Kinetik
+    </a>
+    <div class="fl">
+      <a href="#services">Services</a><a href="#process">Process</a><a href="#stack">Our Stack</a><a href="#results">Results</a><a href="#contact">Contact</a>
+    </div>
+    <div class="cr">© 2026 Kinetik Studio. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // Sticky nav background on scroll
+  const nav=document.getElementById('nav');
+  const onScroll=()=>nav.classList.toggle('scrolled',window.scrollY>20);
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+
+  // Scroll reveal with stagger
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){
+        const sibs=[...e.target.parentElement.querySelectorAll(':scope > .reveal')];
+        const idx=Math.max(0,sibs.indexOf(e.target));
+        e.target.style.transitionDelay=(idx*70)+'ms';
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Count-up for stat with data-count
+  const counters=document.querySelectorAll('[data-count]');
+  const cio=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting)return;
+      const el=e.target,target=+el.dataset.count,suf=el.dataset.suffix||'';
+      let t0=null;const dur=1400;
+      const step=(ts)=>{if(!t0)t0=ts;const p=Math.min((ts-t0)/dur,1);
+        el.textContent=Math.round((1-Math.pow(1-p,3))*target)+suf;
+        if(p<1)requestAnimationFrame(step);};
+      requestAnimationFrame(step);cio.unobserve(el);
+    });
+  },{threshold:.6});
+  counters.forEach(el=>cio.observe(el));
+
+  // Pointer-tracking glow on the contact portal
+  const portal=document.getElementById('portal');
+  if(portal && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    portal.addEventListener('pointermove',(ev)=>{
+      const r=portal.getBoundingClientRect();
+      portal.style.setProperty('--mx',(ev.clientX-r.left)+'px');
+      portal.style.setProperty('--my',(ev.clientY-r.top)+'px');
+    });
+  }
+</script>
+</body>
+</html>
