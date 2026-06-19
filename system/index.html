@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kinetik Studio — System Interface</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --bg:#050507; --panel:#0a0a0f; --panel2:#0d0d13;
+    --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.12);
+    --txt:#E2E2EA; --mut:#5A5A6B; --dim:#3F3F4D;
+    --acc:#22D3EE; --acc-dim:#0e7d8f;
+    --fd:'Space Grotesk',sans-serif; --fm:'JetBrains Mono',monospace; --fb:'Inter',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;border-radius:0!important}
+  body{background:var(--bg);color:var(--txt);font-family:var(--fb);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:48px 48px;}
+  .mono{font-family:var(--fm)}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+  .acc{color:var(--acc)}
+  a{color:inherit;text-decoration:none}
+
+  .statusbar{position:sticky;top:0;z-index:50;background:rgba(5,5,7,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line2);font-family:var(--fm);font-size:11px;color:var(--mut);letter-spacing:.04em}
+  .statusbar .wrap{display:flex;align-items:center;gap:28px;height:46px;flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
+  .statusbar b{color:var(--txt);font-weight:500}
+  .dot{display:inline-block;width:7px;height:7px;background:var(--acc);box-shadow:0 0 8px var(--acc);animation:blink 1.4s steps(1) infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .sb-spacer{flex:1}
+
+  nav{border-top:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:90px;gap:24px;border-bottom:1px solid var(--line2)}
+  .brand{display:flex;align-items:center;gap:12px;font-family:var(--fd);font-weight:700;font-size:18px;letter-spacing:.02em}
+  .brand .mk{width:30px;height:30px;border:1px solid var(--acc);display:grid;place-items:center;color:var(--acc);font-family:var(--fm);font-weight:700}
+  .navlinks{display:flex;gap:6px;font-family:var(--fm);font-size:12px}
+  .navlinks a{padding:10px 16px;color:var(--mut);border:1px solid transparent;transition:.15s}
+  .navlinks a:hover{color:var(--acc);border-color:var(--line2);background:var(--panel)}
+  .btn{font-family:var(--fm);font-size:12px;letter-spacing:.05em;padding:11px 18px;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer;position:relative;transition:.15s;text-transform:uppercase}
+  .btn:hover{background:var(--acc);color:#04141a}
+  .btn-solid{background:var(--acc);color:#04141a}
+  .btn-solid:hover{box-shadow:0 0 22px rgba(34,211,238,.4)}
+  .btn-ghost{border-color:var(--line2);color:var(--txt)}
+  .btn-ghost:hover{background:var(--panel);color:var(--acc);border-color:var(--acc)}
+  .tick{position:relative}
+  .tick::before,.tick::after{content:"";position:absolute;width:7px;height:7px;border:1px solid var(--acc);opacity:.7}
+  .tick::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+  .tick::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+
+  section{position:relative;z-index:1;border-bottom:1px solid var(--line2)}
+  .seclabel{font-family:var(--fm);font-size:12px;color:var(--acc);letter-spacing:.1em;padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center}
+  .seclabel .id{color:var(--dim)}
+  .seclabel .ln{flex:1;height:1px;background:var(--line2)}
+
+  html,body{width:100%;max-width:100%}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:0;width:100%;border-left:1px solid var(--line2);border-right:1px solid var(--line2)}
+  .hero-left,.hero-right,.metric,.pillar{min-width:0}
+  .term-body .l{overflow-wrap:anywhere}
+  .hero-left{padding:56px 40px 48px;border-right:1px solid var(--line2)}
+  .kic{font-family:var(--fm);font-size:12px;color:var(--mut);letter-spacing:.1em;margin-bottom:26px}
+  .hero h1{font-family:var(--fd);font-weight:700;font-size:50px;line-height:1.04;letter-spacing:-.02em;margin-bottom:22px}
+  .hero h1 .acc{color:var(--acc)}
+  .hero p{color:var(--mut);font-size:15px;line-height:1.6;max-width:520px;margin-bottom:32px}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px}
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line2)}
+  .metric{padding:18px 16px;border-right:1px solid var(--line2)}
+  .metric:last-child{border-right:0}
+  .metric .k{font-family:var(--fm);font-size:10px;color:var(--dim);letter-spacing:.08em;margin-bottom:8px}
+  .metric .v{font-family:var(--fm);font-weight:700;font-size:30px;color:var(--txt);line-height:1}
+  .metric .v small{color:var(--acc);font-size:15px}
+  .metric .bar{height:3px;background:var(--line2);margin-top:10px;position:relative;overflow:hidden}
+  .metric .bar i{position:absolute;left:0;top:0;height:100%;background:var(--acc);box-shadow:0 0 8px var(--acc);width:var(--w,70%)}
+  .js .metric .bar i{width:0;animation:fill 1.6s ease-out forwards}
+  @keyframes fill{to{width:var(--w,70%)}}
+
+  .hero-right{background:var(--panel);position:relative;overflow:hidden;min-height:520px}
+  .term-head{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line2);font-family:var(--fm);font-size:11px;color:var(--mut)}
+  .term-head .sq{width:9px;height:9px;border:1px solid var(--mut)}
+  .term-head .sq.on{background:var(--acc);border-color:var(--acc)}
+  .term-head .nm{margin-left:6px;color:var(--txt)}
+  .term-body{padding:18px 18px;font-family:var(--fm);font-size:13px;line-height:1.9;color:var(--txt);height:440px;overflow:hidden}
+  .term-body .l{white-space:pre-wrap}
+  .js .term-body .l{opacity:0;transform:translateY(4px);animation:show .25s forwards}
+  @keyframes show{to{opacity:1;transform:none}}
+  .term-body .pr{color:var(--acc)}
+  .term-body .ok{color:#34d399}
+  .term-body .mut{color:var(--mut)}
+  .term-body .warn{color:#F5A623}
+  .cursor{display:inline-block;width:8px;height:15px;background:var(--acc);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  .scan{display:none}
+  .js .scan{display:block;position:absolute;left:0;right:0;height:90px;top:-90px;
+    background:linear-gradient(to bottom,transparent,rgba(34,211,238,.10),transparent);
+    pointer-events:none;animation:scan 4.5s linear infinite}
+  @keyframes scan{0%{top:-90px}100%{top:100%}}
+
+  .svc{padding-bottom:10px}
+  .svc h2{font-family:var(--fd);font-weight:500;font-size:30px;margin:30px 0 8px;letter-spacing:-.01em}
+  .svc .lead{color:var(--mut);font-size:14px;max-width:620px;margin-bottom:30px;font-family:var(--fm)}
+  .diagram{border:1px solid var(--line2);background:var(--panel);margin-bottom:24px}
+  .diagram svg{display:block;width:100%;height:auto}
+  .nlabel{font-family:var(--fm);font-size:12px;fill:#EAEAF2;font-weight:500}
+  .nlabel.mut{fill:#9AA0AE;font-weight:400}
+  .nbox{fill:#14141d;stroke:rgba(255,255,255,.32);stroke-width:1}
+  .nbox.core{fill:#0b2932;stroke:var(--acc);stroke-width:1.5}
+  .conn{stroke:var(--acc);stroke-width:1.4;stroke-dasharray:5 5;opacity:.9}
+  .js .conn{animation:dash 1.2s linear infinite}
+  @keyframes dash{to{stroke-dashoffset:-20}}
+  .pdot{fill:var(--acc)}
+  .js .pdot.p{animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line2)}
+  .pillar{padding:26px 22px;border-right:1px solid var(--line2);position:relative;overflow:hidden}
+  .pillar:last-child{border-right:0}
+  .pillar .px{font-family:var(--fm);font-size:11px;color:var(--acc);letter-spacing:.06em;margin-bottom:14px}
+  .pillar h3{font-family:var(--fd);font-weight:500;font-size:19px;margin-bottom:10px}
+  .pillar .pd{color:var(--mut);font-size:13px;line-height:1.55;margin-bottom:18px;font-family:var(--fb)}
+  .pillar ul{list-style:none;border-top:1px solid var(--line);padding-top:14px}
+  .pillar li{font-family:var(--fm);font-size:11.5px;color:var(--txt);padding:5px 0;display:flex;gap:8px}
+  .pillar li::before{content:"▸";color:var(--acc)}
+  .pillar .foot{font-family:var(--fm);font-size:10px;color:var(--dim);margin-top:16px;border-top:1px solid var(--line);padding-top:10px;display:flex;justify-content:space-between}
+  .pillar::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .5s ease}
+  .pillar:hover::after{transform:scaleX(1)}
+  .pillar:hover{background:var(--panel)}
+  /* reveal = progressive enhancement: visible by default, only gated when JS is active */
+  .js .reveal{clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.7,0,.3,1)}
+  .js .reveal.in{clip-path:inset(0 0 0 0)}
+
+  footer{padding:26px 0;font-family:var(--fm);font-size:11px;color:var(--dim);position:relative;z-index:1}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero-left{border-right:0;border-bottom:1px solid var(--line2)}.pillars{grid-template-columns:1fr}.pillar{border-right:0;border-bottom:1px solid var(--line2)}.hero h1{font-size:36px}.metrics{grid-template-columns:1fr 1fr 1fr}}
+</style>
+</head>
+<body>
+
+<div class="statusbar"><div class="wrap">
+  <span><b>KINETIK_OS</b> v1.0</span>
+  <span>STATUS: <span class="acc">ONLINE</span> <span class="dot"></span></span>
+  <span>NODE: BOG-01</span>
+  <span class="sb-spacer"></span>
+  <span>LATENCY 9ms</span>
+  <span>UPTIME <b>99.98%</b></span>
+  <span id="clock">00:00:00</span>
+</div></div>
+
+<nav><div class="wrap">
+  <div class="brand"><span class="mk">K</span>KINETIK</div>
+  <div class="navlinks">
+    <a href="#">SERVICES</a><a href="#">PROCESS</a><a href="#">STACK</a><a href="#">RESULTS</a><a href="#">CONTACT</a>
+  </div>
+  <button class="btn btn-solid tick">Book a consult</button>
+</div></nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-left">
+      <div class="kic">// SYSTEM_BRIEF — 001</div>
+      <h1>We build the <span class="acc">intelligent systems</span> &amp; <span class="acc">digital interfaces</span> that scale your business.</h1>
+      <p>Custom AI agents, workflow automation and high-performance product engineering. We deploy production-ready technology that cuts operational cost and drives autonomous growth.</p>
+      <div class="hero-cta">
+        <button class="btn btn-solid tick">▸ Initiate_audit</button>
+        <button class="btn btn-ghost">Explore_stack</button>
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="k">COST_REDUCTION</div><div class="v" data-count="70">70<small>% ▼</small></div><div class="bar"><i style="--w:70%"></i></div></div>
+        <div class="metric"><div class="k">EXECUTION</div><div class="v">24/7</div><div class="bar"><i style="--w:100%"></i></div></div>
+        <div class="metric"><div class="k">KICKOFF→PROD</div><div class="v">3–6<small>w</small></div><div class="bar"><i style="--w:55%"></i></div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="scan"></div>
+      <div class="term-head"><span class="sq on"></span><span class="sq on"></span><span class="sq"></span><span class="nm">agent-runtime.log</span><span style="margin-left:auto;color:var(--dim)">PID 0x1A4</span></div>
+      <div class="term-body" id="term"><div class="l"><span class="pr">$ kinetik init --env=prod</span></div><div class="l"><span class="mut">▸ booting agent-runtime…</span></div><div class="l"><span class="ok">✓ kernel loaded · 12 modules</span></div><div class="l"><span class="mut">▸ linking integrations…</span></div><div class="l"><span class="ok">✓ HubSpot · Make · Slack · Stripe</span></div><div class="l"><span class="mut">▸ deploying workflow pipeline…</span></div><div class="l"><span class="ok">✓ 142 tasks/min · 0 errors</span></div><div class="l"><span class="ok">✓ 3 agents online · 24/7</span></div><div class="l"><span class="ok">✓ operational_cost −70%</span></div><div class="l"><span class="pr">system.status = FULLY_AUTONOMOUS</span> <span class="cursor"></span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="svc">
+  <div class="wrap">
+    <div class="seclabel"><span class="id">02</span><span>AGENT_ARCHITECTURE</span><span class="ln"></span><span class="id">/// 3 CORE MODULES</span></div>
+    <h2>An end-to-end automation studio &amp; product foundry</h2>
+    <div class="lead">// pipeline: manual_overhead → autonomous_systems. Three modules, one orchestrator.</div>
+
+    <div class="diagram">
+      <svg viewBox="0 0 1180 300" preserveAspectRatio="xMidYMid meet">
+        <line class="conn" x1="180" y1="150" x2="470" y2="80"/>
+        <line class="conn" x1="180" y1="150" x2="470" y2="150"/>
+        <line class="conn" x1="180" y1="150" x2="470" y2="220"/>
+        <line class="conn" x1="710" y1="80" x2="1000" y2="150"/>
+        <line class="conn" x1="710" y1="150" x2="1000" y2="150"/>
+        <line class="conn" x1="710" y1="220" x2="1000" y2="150"/>
+        <rect class="nbox core" x="40" y="120" width="140" height="60"/>
+        <text class="nlabel" x="60" y="146">INPUT</text>
+        <text class="nlabel mut" x="60" y="166" style="font-size:9px">workflows · data</text>
+        <circle class="pdot p" cx="180" cy="150" r="4"/>
+        <rect class="nbox" x="470" y="52" width="240" height="56"/>
+        <text class="nlabel" x="486" y="78">PILLAR_A · AUTOMATION</text>
+        <text class="nlabel mut" x="486" y="96" style="font-size:9px">code + AI loops</text>
+        <rect class="nbox" x="470" y="122" width="240" height="56"/>
+        <text class="nlabel" x="486" y="148">PILLAR_B · AGENTS</text>
+        <text class="nlabel mut" x="486" y="166" style="font-size:9px">context-aware workers</text>
+        <rect class="nbox" x="470" y="192" width="240" height="56"/>
+        <text class="nlabel" x="486" y="218">PILLAR_C · PRODUCT</text>
+        <text class="nlabel mut" x="486" y="236" style="font-size:9px">web · app · infra</text>
+        <circle class="pdot p" cx="710" cy="80" r="4"/>
+        <circle class="pdot p" cx="710" cy="150" r="4"/>
+        <circle class="pdot p" cx="710" cy="220" r="4"/>
+        <rect class="nbox core" x="1000" y="120" width="140" height="60"/>
+        <text class="nlabel" x="1018" y="146">OUTPUT</text>
+        <text class="nlabel mut" x="1018" y="166" style="font-size:9px">prod systems</text>
+        <circle class="pdot" cx="1000" cy="150" r="4"/>
+      </svg>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar reveal">
+        <div class="px">[A] WORKFLOW &amp; AUTOMATION</div>
+        <h3>Workflow Architecture &amp; Hyper-Automation</h3>
+        <div class="pd">Frictionless operational pipelines that replace manual overhead with autonomous code and AI loops.</div>
+        <ul><li>CRM &amp; sales pipeline sync</li><li>Back-office data loops</li><li>Support routing (Zendesk/Intercom)</li></ul>
+        <div class="foot"><span>MODULE_A</span><span class="acc">142 tasks/min</span></div>
+      </div>
+      <div class="pillar reveal">
+        <div class="px">[B] AI AGENTS</div>
+        <h3>Specialized Context-Aware Agents</h3>
+        <div class="pd">On-brand digital workers with custom memory, tool access and autonomous execution boundaries.</div>
+        <ul><li>Conversational layers 24/7</li><li>WhatsApp · web · telephony</li><li>Autonomous knowledge ingestion</li></ul>
+        <div class="foot"><span>MODULE_B</span><span class="acc">0 errors</span></div>
+      </div>
+      <div class="pillar reveal">
+        <div class="px">[C] WEB · APP · DEV</div>
+        <h3>Product Design &amp; Production Engineering</h3>
+        <div class="pd">High-converting sites, SaaS platforms and mobile products on robust technical stacks.</div>
+        <ul><li>Design systems (Figma tokens)</li><li>Next.js · React · TS</li><li>Supabase · REST · GraphQL</li></ul>
+        <div class="foot"><span>MODULE_C</span><span class="acc">SEO 98/100</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 · TELEMETRY DASHBOARD ================= -->
+<section class="svc">
+  <div class="wrap">
+    <div class="seclabel"><span class="id">03</span><span>TELEMETRY_DASHBOARD</span><span class="ln"></span><span class="id">/// LIVE</span></div>
+    <div style="display:grid;grid-template-columns:1.15fr .85fr;border:1px solid var(--line2);margin:24px 0 36px">
+      <div style="border-right:1px solid var(--line2);min-width:0">
+        <div class="term-head"><span class="sq on"></span><span class="sq on"></span><span class="sq"></span><span class="nm">operational_efficiency.chart</span><span class="mono" style="margin-left:auto;color:var(--dim)">90D</span></div>
+        <div style="padding:18px">
+          <div class="mono" style="display:flex;gap:26px;margin-bottom:14px">
+            <div><div style="font-size:10px;color:var(--dim);letter-spacing:.08em">CURRENT</div><div style="font-size:26px;font-weight:700;color:var(--txt)">94.2<span style="color:var(--acc);font-size:14px">%</span></div></div>
+            <div><div style="font-size:10px;color:var(--dim);letter-spacing:.08em">Δ 90D</div><div style="font-size:26px;font-weight:700;color:#34d399">+32<span style="font-size:14px">%</span></div></div>
+            <div><div style="font-size:10px;color:var(--dim);letter-spacing:.08em">UPTIME</div><div style="font-size:26px;font-weight:700;color:var(--txt)">99.98<span style="color:var(--acc);font-size:14px">%</span></div></div>
+          </div>
+          <div style="height:240px;position:relative;min-width:0"><canvas id="effChart"></canvas></div>
+        </div>
+      </div>
+      <div style="min-width:0">
+        <div class="term-head"><span class="sq on"></span><span class="sq on"></span><span class="sq"></span><span class="nm">agent_activity.feed</span><span id="feedStatus" class="mono" style="margin-left:auto;color:#34d399">● LIVE</span><button id="ovr" class="mono" style="margin-left:12px;font-size:10px;letter-spacing:.06em;padding:5px 10px;border:1px solid var(--line2);background:transparent;color:var(--mut);cursor:pointer">[ MANUAL_OVERRIDE ]</button></div>
+        <div class="term-body" id="feed" style="height:300px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 · CORE_STACK ================= -->
+<section class="svc">
+  <div class="wrap">
+    <div class="seclabel"><span class="id">04</span><span>CORE_STACK</span><span class="ln"></span><span class="id">/// 4 SYSTEMS ONLINE</span></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line2);margin:24px 0 36px">
+      <div class="stackcell" style="padding:24px 20px;border-right:1px solid var(--line2);min-width:0">
+        <div class="mono" style="display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-bottom:20px"><span>0x01</span><span style="color:#34d399">[ACTIVE]</span></div>
+        <div style="font-family:var(--fd);font-weight:500;font-size:18px;color:var(--txt)">Claude 3.5</div>
+        <div class="mono" style="font-size:10px;color:var(--mut);margin-top:6px;letter-spacing:.04em">reasoning_core</div>
+      </div>
+      <div class="stackcell" style="padding:24px 20px;border-right:1px solid var(--line2);min-width:0">
+        <div class="mono" style="display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-bottom:20px"><span>0x02</span><span style="color:#34d399">[ACTIVE]</span></div>
+        <div style="font-family:var(--fd);font-weight:500;font-size:18px;color:var(--txt)">Next.js</div>
+        <div class="mono" style="font-size:10px;color:var(--mut);margin-top:6px;letter-spacing:.04em">frontend_runtime</div>
+      </div>
+      <div class="stackcell" style="padding:24px 20px;border-right:1px solid var(--line2);min-width:0">
+        <div class="mono" style="display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-bottom:20px"><span>0x03</span><span style="color:#34d399">[ACTIVE]</span></div>
+        <div style="font-family:var(--fd);font-weight:500;font-size:18px;color:var(--txt)">n8n</div>
+        <div class="mono" style="font-size:10px;color:var(--mut);margin-top:6px;letter-spacing:.04em">automation_engine</div>
+      </div>
+      <div class="stackcell" style="padding:24px 20px;min-width:0">
+        <div class="mono" style="display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-bottom:20px"><span>0x04</span><span style="color:#34d399">[ACTIVE]</span></div>
+        <div style="font-family:var(--fd);font-weight:500;font-size:18px;color:var(--txt)">Supabase</div>
+        <div class="mono" style="font-size:10px;color:var(--mut);margin-top:6px;letter-spacing:.04em">data_layer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>KINETIK_STUDIO © 2026</span><span class="acc">[ AGENTS_DEPLOYED: 142 ]&nbsp;&nbsp;|&nbsp;&nbsp;[ TOTAL_AUTO_HOURS: 4,892 ]</span><span>BOG-01 · v1.0 · build 2026.06</span></div></footer>
+
+<script>
+  try{
+    const clk=document.getElementById('clock');
+    const tick=()=>{const d=new Date();clk.textContent=d.toTimeString().slice(0,8);};
+    tick(); setInterval(tick,1000);
+
+    const lines=[
+      ['$ kinetik init --env=prod','pr'],['▸ booting agent-runtime…','mut'],
+      ['✓ kernel loaded · 12 modules','ok'],['▸ linking integrations…','mut'],
+      ['✓ HubSpot · Make · Slack · Stripe','ok'],['▸ deploying workflow pipeline…','mut'],
+      ['✓ 142 tasks/min · 0 errors','ok'],['▸ spawning context agents [B]…','mut'],
+      ['✓ 3 agents online · 24/7','ok'],['▸ cost_delta computed','mut'],
+      ['✓ operational_cost −70%','ok'],['system.status = FULLY_AUTONOMOUS','pr']
+    ];
+    const term=document.getElementById('term');
+    let i=0;
+    function push(){
+      if(i>=lines.length){ i=0; setTimeout(()=>{term.innerHTML='';push();},2600); return; }
+      const el=document.createElement('div'); el.className='l';
+      el.innerHTML='<span class="'+lines[i][1]+'">'+lines[i][0]+'</span>';
+      term.appendChild(el);
+      if(i===lines.length-1){ const c=document.createElement('span'); c.className='cursor'; el.appendChild(document.createTextNode(' ')); el.appendChild(c); }
+      i++; setTimeout(push, 420+Math.random()*260);
+    }
+    term.innerHTML=''; push();
+
+    const v=document.querySelector('.v[data-count]');
+    if(v){let n=0;const tg=+v.dataset.count;v.firstChild.textContent='0';const id=setInterval(()=>{n+=2;if(n>=tg){n=tg;clearInterval(id);}v.firstChild.textContent=n;},28);}
+
+    const reveals=[...document.querySelectorAll('.reveal')];
+    if('IntersectionObserver' in window){
+      const io=new IntersectionObserver((es)=>{es.forEach((e)=>{if(e.isIntersecting){const sibs=[...e.target.parentElement.querySelectorAll('.reveal')];e.target.style.transitionDelay=(Math.max(0,sibs.indexOf(e.target))*90)+'ms';e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15});
+      reveals.forEach(el=>io.observe(el));
+    } else { reveals.forEach(el=>el.classList.add('in')); }
+    // safety net: reveal everything after 1.8s no matter what
+    setTimeout(()=>reveals.forEach(el=>el.classList.add('in')),1800);
+  }catch(err){
+    document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+    console.error('init error',err);
+  }
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+(function(){
+  var CYAN='#22D3EE', WARM='#F5A623';
+  var cv=document.getElementById('effChart');
+  var effChart=null;
+  function gradient(hex){
+    var ctx=cv.getContext('2d'); var g=ctx.createLinearGradient(0,0,0,240);
+    var rgb=(hex===CYAN)?'34,211,238':'245,166,35';
+    g.addColorStop(0,'rgba('+rgb+',.28)'); g.addColorStop(1,'rgba('+rgb+',0)'); return g;
+  }
+  if(cv && window.Chart){
+    var ctx=cv.getContext('2d');
+    effChart=new Chart(ctx,{
+      type:'line',
+      data:{labels:['W1','W2','W3','W4','W5','W6','W7','W8','W9','W10','W11','W12'],
+        datasets:[{label:'Operational Efficiency',data:[62,64,68,67,72,75,79,82,85,88,91,94],
+          borderColor:CYAN,borderWidth:2,backgroundColor:gradient(CYAN),fill:true,tension:0,
+          pointRadius:0,pointHoverRadius:4,pointHoverBackgroundColor:CYAN}]},
+      options:{responsive:true,maintainAspectRatio:false,animation:{duration:600},
+        plugins:{legend:{display:false},
+          tooltip:{backgroundColor:'#0a0a0f',borderColor:'rgba(255,255,255,.12)',borderWidth:1,
+            cornerRadius:0,displayColors:false,titleFont:{family:'JetBrains Mono'},bodyFont:{family:'JetBrains Mono'},
+            callbacks:{label:function(c){return c.parsed.y+'% efficiency';}}}},
+        scales:{
+          x:{grid:{color:'rgba(255,255,255,.06)'},border:{display:false},ticks:{color:'#5A5A6B',font:{family:'JetBrains Mono',size:10}}},
+          y:{min:40,max:100,grid:{color:'rgba(255,255,255,.06)'},border:{display:false},
+             ticks:{color:'#5A5A6B',font:{family:'JetBrains Mono',size:10},callback:function(v){return v+'%';}}}}}
+    });
+  }
+
+  var feed=document.getElementById('feed');
+  var manualOverride=false;
+  var agents=['agent-A','agent-B','agent-C','orchestrator','pipeline'];
+  var acts=[['✓','task completed · 0 errors','ok'],['▸','processing lead · HubSpot','mut'],
+    ['✓','invoice synced · ERP','ok'],['▸','routing ticket · Zendesk','mut'],
+    ['✓','knowledge ingested · +142 docs','ok'],['▸','workflow trigger · Make','mut'],
+    ['✓','message sent · WhatsApp API','ok'],['!','retry queued · backoff 2s','pr'],
+    ['✓','cost_delta −0.4% · optimized','ok']];
+  var ts=function(){return new Date().toTimeString().slice(0,8);};
+  var rnd=function(a){return a[Math.floor(Math.random()*a.length)];};
+  function emit(html){
+    if(!feed)return;
+    var el=document.createElement('div'); el.className='l'; el.innerHTML=html;
+    feed.appendChild(el);
+    while(feed.childNodes.length>11) feed.removeChild(feed.firstChild);
+    feed.scrollTop=feed.scrollHeight;
+  }
+  function line(){
+    if(manualOverride && Math.random()<0.5){
+      emit('<span class="mut">'+ts()+'</span>  <span class="warn">[ WARN ] Manual intervention active</span>'); return;
+    }
+    var a=rnd(acts), ag=rnd(agents);
+    emit('<span class="mut">'+ts()+'</span>  <span class="'+a[2]+'">'+a[0]+'</span> <span class="mut">['+ag+']</span> '+a[1]);
+  }
+  for(var i=0;i<9;i++) line();
+  setInterval(line, 1400+Math.random()*900);
+
+  var btn=document.getElementById('ovr'), status=document.getElementById('feedStatus');
+  if(btn){
+    btn.addEventListener('click',function(){
+      manualOverride=!manualOverride;
+      var col=manualOverride?WARM:CYAN;
+      if(effChart){
+        effChart.data.datasets[0].borderColor=col;
+        effChart.data.datasets[0].pointHoverBackgroundColor=col;
+        effChart.data.datasets[0].backgroundColor=gradient(col);
+        effChart.update();
+      }
+      btn.style.color=manualOverride?WARM:'var(--mut)';
+      btn.style.borderColor=manualOverride?WARM:'var(--line2)';
+      btn.textContent=manualOverride?'[ OVERRIDE: ON ]':'[ MANUAL_OVERRIDE ]';
+      if(status){status.textContent=manualOverride?'● OVERRIDE':'● LIVE'; status.style.color=manualOverride?WARM:'#34d399';}
+      if(manualOverride) emit('<span class="mut">'+ts()+'</span>  <span class="warn">[ WARN ] Manual intervention active</span>');
+    });
+  }
+})();
+</script>
+</body>
+</html>
